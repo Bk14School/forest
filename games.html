@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เกมค่าย | ค่ายเยาวชนรักพงไพร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body class="games-body">
+  <div class="forest-ambient" aria-hidden="true">
+    <span class="leaf leaf-a"></span>
+    <span class="leaf leaf-b"></span>
+    <span class="leaf leaf-c"></span>
+    <span class="leaf leaf-d"></span>
+    <span class="firefly firefly-a"></span>
+    <span class="firefly firefly-b"></span>
+    <span class="firefly firefly-c"></span>
+    <span class="sakura sakura-a"></span>
+    <span class="sakura sakura-b"></span>
+    <span class="sakura sakura-c"></span>
+    <span class="sparkle sparkle-a"></span>
+    <span class="sparkle sparkle-b"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand-mark game-brand" href="index.html" aria-label="กลับหน้าหลัก">
+      <span class="brand-seed" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Forest Camp</p>
+        <h1>เกมค่าย</h1>
+      </div>
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a class="nav-btn" href="index.html">แดชบอร์ด</a>
+      <a class="nav-btn" href="index.html">ให้คะแนน</a>
+      <a class="nav-btn" href="index.html">แกลเลอรี</a>
+      <a class="nav-btn" href="index.html">เพลงค่าย</a>
+      <a class="nav-btn active" href="games.html">เกม</a>
+    </nav>
+  </header>
+
+  <main class="games-main">
+    <section class="games-layout">
+      <aside class="game-library panel">
+        <p class="eyebrow">Game List</p>
+        <h2>เกมย่อย</h2>
+        <div class="game-list" role="tablist" aria-label="รายการเกม">
+          <button class="game-list-item active" type="button" data-game="sequence" aria-selected="true">
+            <strong>ต่อประโยคเพลง</strong>
+            <span>5 เลเวล</span>
+          </button>
+          <button class="game-list-item" type="button" data-game="ar" aria-selected="false">
+            <strong>AR ต่อประโยคเพลง</strong>
+            <span>หยิบการ์ดด้วยมือ</span>
+          </button>
+          <button class="game-list-item locked" type="button" disabled>
+            <strong>เกมต่อไป</strong>
+            <span>เตรียมเพิ่ม</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="game-stage panel wide" id="songSequenceGame">
+        <div class="game-stage-head">
+          <div>
+            <p class="eyebrow">Song Sequence</p>
+            <h2>ต่อประโยคเพลง</h2>
+          </div>
+          <div class="game-total" aria-live="polite">
+            <span id="totalStars">0</span>
+            <small>คะแนนรวม</small>
+          </div>
+        </div>
+
+        <section class="growth-panel" aria-live="polite">
+          <div class="growth-copy">
+            <p class="eyebrow">Forest Growth</p>
+            <h3 id="growthTitle">เมล็ดพันธุ์พร้อมงอก</h3>
+            <p id="growthText">ผ่านแต่ละเลเวลเพื่อช่วยให้ต้นไม้เติบโต</p>
+          </div>
+          <div id="growthForest" class="growth-forest stage-0" data-stage="0" aria-hidden="true">
+            <span class="growth-sun"></span>
+            <span class="growth-cloud cloud-a"></span>
+            <span class="growth-cloud cloud-b"></span>
+            <span class="forest-hill hill-a"></span>
+            <span class="forest-hill hill-b"></span>
+            <span class="growth-ground"></span>
+            <span class="soil-shadow"></span>
+            <span class="seed-dot"></span>
+            <span class="sprout sprout-a"><i></i></span>
+            <span class="real-tree tree-main">
+              <span class="trunk"></span>
+              <span class="branch branch-a"></span>
+              <span class="branch branch-b"></span>
+              <span class="canopy canopy-a"></span>
+              <span class="canopy canopy-b"></span>
+              <span class="canopy canopy-c"></span>
+              <span class="canopy canopy-d"></span>
+              <span class="shine"></span>
+            </span>
+            <span class="real-tree tree-left small-tree">
+              <span class="trunk"></span>
+              <span class="branch branch-a"></span>
+              <span class="branch branch-b"></span>
+              <span class="canopy canopy-a"></span>
+              <span class="canopy canopy-b"></span>
+              <span class="canopy canopy-c"></span>
+              <span class="shine"></span>
+            </span>
+            <span class="real-tree tree-right small-tree">
+              <span class="trunk"></span>
+              <span class="branch branch-a"></span>
+              <span class="branch branch-b"></span>
+              <span class="canopy canopy-a"></span>
+              <span class="canopy canopy-b"></span>
+              <span class="canopy canopy-c"></span>
+              <span class="shine"></span>
+            </span>
+            <span class="forest-back tree-back-a"></span>
+            <span class="forest-back tree-back-b"></span>
+            <span class="forest-back tree-back-c"></span>
+            <span class="shrub shrub-a"><i></i><b></b></span>
+            <span class="shrub shrub-b"><i></i><b></b></span>
+            <span class="flower flower-a"></span>
+            <span class="flower flower-b"></span>
+            <span class="flower flower-c"></span>
+          </div>
+        </section>
+
+        <div id="levelTabs" class="level-tabs" aria-label="เลเวลเกม"></div>
+
+        <div class="level-card">
+          <div class="level-title-row">
+            <div>
+              <p class="eyebrow" id="levelEyebrow">Level 1</p>
+              <h3 id="levelTitle">ท่อนที่ ๑</h3>
+            </div>
+            <span id="levelProgress" class="level-progress">0/0</span>
+          </div>
+
+          <div class="sentence-playground">
+            <section class="sentence-zone">
+              <h4>คลังประโยค</h4>
+              <div id="sentencePool" class="sentence-pool"></div>
+            </section>
+            <section class="sentence-zone answer-zone">
+              <h4>ลำดับของเรา</h4>
+              <div id="answerList" class="answer-list"></div>
+            </section>
+          </div>
+
+          <div class="game-actions">
+            <button id="shuffleLevel" class="secondary" type="button">สุ่มใหม่</button>
+            <button id="clearAnswer" type="button">ล้างคำตอบ</button>
+            <button id="checkAnswer" class="primary" type="button">ยืนยัน</button>
+          </div>
+        </div>
+
+        <section id="resultPanel" class="result-panel hidden" aria-live="polite">
+          <div class="result-score">
+            <p class="eyebrow">Result</p>
+            <strong id="resultPercent">0%</strong>
+            <span id="resultText">กำลังตรวจคำตอบ</span>
+          </div>
+          <div id="resultLines" class="result-lines"></div>
+          <div class="result-actions">
+            <button id="tryAgain" type="button">เล่นท่อนนี้อีกครั้ง</button>
+            <button id="nextLevel" class="primary" type="button">เลเวลถัดไป</button>
+          </div>
+        </section>
+
+        <div id="gameBurst" class="game-burst" aria-hidden="true"></div>
+      </section>
+
+      <section class="game-stage panel wide hidden" id="arSequenceGame" aria-hidden="true">
+        <div class="game-stage-head ar-stage-head">
+          <div>
+            <p class="eyebrow">AR Song Sequence</p>
+            <h2>AR ต่อประโยคเพลง</h2>
+          </div>
+          <div class="game-total ar-total" aria-live="polite">
+            <span id="arTotalStars">0</span>
+            <small>คะแนนรวม</small>
+          </div>
+        </div>
+
+        <div class="ar-level-strip">
+          <div id="arLevelTabs" class="level-tabs" aria-label="เลเวลเกม AR"></div>
+          <div class="ar-motion-card" aria-live="polite">
+            <span class="ar-motion-icon" aria-hidden="true"></span>
+            <strong id="arMotionPrompt">ยืดแขนแตะการ์ดใบแรก</strong>
+          </div>
+        </div>
+
+        <section class="ar-arena" id="arArena">
+          <video id="arVideo" class="ar-video" autoplay muted playsinline></video>
+          <canvas id="arVisionCanvas" class="ar-vision-canvas" width="180" height="120" aria-hidden="true"></canvas>
+          <canvas id="arSkeletonCanvas" class="ar-skeleton-canvas" width="960" height="540" aria-hidden="true"></canvas>
+          <div class="ar-backdrop" aria-hidden="true">
+            <span class="ar-sun"></span>
+            <span class="ar-hill ar-hill-a"></span>
+            <span class="ar-hill ar-hill-b"></span>
+            <span class="ar-tree ar-tree-a"></span>
+            <span class="ar-tree ar-tree-b"></span>
+            <span class="ar-tree ar-tree-c"></span>
+          </div>
+          <div class="ar-camera-shine" aria-hidden="true"></div>
+
+          <div class="ar-arena-head">
+            <div>
+              <p class="eyebrow" id="arLevelEyebrow">Level 1</p>
+              <h3 id="arLevelTitle">ท่อนที่ ๑</h3>
+            </div>
+            <span id="arLevelProgress" class="level-progress">0/0</span>
+          </div>
+
+          <div id="arCardLayer" class="ar-card-layer" aria-label="การ์ดประโยค AR"></div>
+          <div id="arDropSlots" class="ar-drop-slots" aria-label="ช่องเรียงประโยค"></div>
+          <div class="ar-hand-guide" aria-hidden="true">
+            <span></span>
+          </div>
+          <div id="arHandCursor" class="ar-hand-cursor lost" aria-hidden="true">
+            <span id="arHoldMeter" class="ar-hold-meter"></span>
+          </div>
+        </section>
+
+        <div class="ar-actions game-actions">
+          <button id="arStartHandTracking" class="primary ar-hand-btn" type="button">จับมือจากกล้อง</button>
+          <button id="arStartCamera" class="secondary" type="button">เปิดกล้อง</button>
+          <button id="arShuffleLevel" class="secondary" type="button">กระจายการ์ด</button>
+          <button id="arClearAnswer" type="button">ล้างคำตอบ</button>
+          <button id="arCheckAnswer" class="primary" type="button">ยืนยัน</button>
+        </div>
+        <div class="ar-status-row">
+          <p id="arCameraStatus" class="ar-camera-status" aria-live="polite">พร้อมเล่นแบบ AR</p>
+          <p id="arHandStatus" class="ar-hand-status" aria-live="polite">&#x0e01;&#x0e14;&#x0e08;&#x0e31;&#x0e1a;&#x0e21;&#x0e37;&#x0e2d;&#x0e08;&#x0e32;&#x0e01;&#x0e01;&#x0e25;&#x0e49;&#x0e2d;&#x0e07; &#x0e08;&#x0e35;&#x0e1a;&#x0e19;&#x0e34;&#x0e49;&#x0e27;&#x0e40;&#x0e1e;&#x0e37;&#x0e48;&#x0e2d;&#x0e2b;&#x0e22;&#x0e34;&#x0e1a; &#x0e1b;&#x0e25;&#x0e48;&#x0e2d;&#x0e22;&#x0e40;&#x0e1e;&#x0e37;&#x0e48;&#x0e2d;&#x0e27;&#x0e32;&#x0e07;</p>
+        </div>
+
+        <section id="arResultPanel" class="result-panel hidden" aria-live="polite">
+          <div class="result-score">
+            <p class="eyebrow">AR Result</p>
+            <strong id="arResultPercent">0%</strong>
+            <span id="arResultText">กำลังตรวจคำตอบ</span>
+          </div>
+          <div id="arResultLines" class="result-lines"></div>
+          <div class="result-actions">
+            <button id="arTryAgain" type="button">เล่นท่อนนี้อีกครั้ง</button>
+            <button id="arNextLevel" class="primary" type="button">เลเวลถัดไป</button>
+          </div>
+        </section>
+
+        <div id="arBurst" class="game-burst" aria-hidden="true"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="gameToast" class="game-toast hidden" aria-live="polite"></div>
+  <script src="games.js"></script>
+</body>
+</html>

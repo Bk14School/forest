@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ค่ายเยาวชนรักพงไพร | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="forest-ambient" aria-hidden="true">
+    <span class="leaf leaf-a"></span>
+    <span class="leaf leaf-b"></span>
+    <span class="leaf leaf-c"></span>
+    <span class="leaf leaf-d"></span>
+    <span class="firefly firefly-a"></span>
+    <span class="firefly firefly-b"></span>
+    <span class="firefly firefly-c"></span>
+    <span class="sakura sakura-a"></span>
+    <span class="sakura sakura-b"></span>
+    <span class="sakura sakura-c"></span>
+    <span class="sakura sakura-d"></span>
+    <span class="sparkle sparkle-a"></span>
+    <span class="sparkle sparkle-b"></span>
+    <span class="sparkle sparkle-c"></span>
+    <span class="ribbon-cloud ribbon-a"></span>
+    <span class="ribbon-cloud ribbon-b"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-seed" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Forest Camp</p>
+        <h1 data-camp-name>ค่ายเยาวชนรักพงไพร</h1>
+      </div>
+    </div>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <button class="nav-btn active" type="button" data-view="dashboard">แดชบอร์ด</button>
+      <button class="nav-btn" type="button" data-view="score">ให้คะแนน</button>
+      <button class="nav-btn" type="button" data-view="gallery">แกลเลอรี</button>
+      <button class="nav-btn" type="button" data-view="song">เพลงค่าย</button>
+      <a class="nav-link" href="games.html">เกม</a>
+      <button class="nav-btn" type="button" data-view="admin">แอดมิน</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="view active">
+      <div class="hero-board">
+        <div class="hero-copy">
+          <p class="eyebrow">Live Scoreboard</p>
+          <h2 data-camp-name>ค่ายเยาวชนรักพงไพร</h2>
+          <p class="hero-note">คะแนนค่าย ภาพกิจกรรม และประวัติล่าสุดอยู่ในที่เดียว</p>
+        </div>
+        <div class="forest-stage" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="rainbow-arc"></span>
+          <span class="fuji-mount"></span>
+          <span class="paper-lantern lantern-one"></span>
+          <span class="paper-lantern lantern-two"></span>
+          <span class="cloud cloud-one"></span>
+          <span class="cloud cloud-two"></span>
+          <span class="hill hill-back"></span>
+          <span class="hill hill-front"></span>
+          <span class="tree tree-one"><i></i></span>
+          <span class="tree tree-two"><i></i></span>
+          <span class="tree tree-three"><i></i></span>
+          <span class="trail"></span>
+          <span class="kawaii-sprout sprout-one"><i></i></span>
+          <span class="kawaii-sprout sprout-two"><i></i></span>
+          <span class="wood-sign"></span>
+        </div>
+        <div class="summary-pills">
+          <span><b id="groupCount">0</b> กลุ่ม</span>
+          <span><b id="stationCount">0</b> ฐาน</span>
+          <span><b id="photoCount">0</b> รูป</span>
+        </div>
+      </div>
+
+      <div class="dashboard-strip">
+        <p class="eyebrow">Team Ranking</p>
+        <h2>คะแนนแต่ละกลุ่ม</h2>
+      </div>
+      <div id="scoreGrid" class="score-grid"></div>
+
+      <section class="panel wide context-summary-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Context Summary</p>
+            <h2>สรุปคะแนนตามบริบท</h2>
+          </div>
+        </div>
+        <div id="contextSummaryGrid" class="context-summary-grid"></div>
+      </section>
+
+      <section class="panel wide activity-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Activity Log</p>
+            <h2>ประวัติคะแนนล่าสุด</h2>
+          </div>
+        </div>
+        <div id="logList" class="log-list"></div>
+      </section>
+    </section>
+
+    <section id="score" class="view">
+      <div class="work-layout">
+        <aside id="scoreLoginPanel" class="login-card score-login-panel">
+          <p class="eyebrow">Teacher Access</p>
+          <h2>เข้าสู่ระบบครู</h2>
+          <label>รหัสครู 4 หลัก
+            <input id="teacherPin" type="hidden" inputmode="numeric" autocomplete="one-time-code">
+          </label>
+          <div class="pin-input" data-pin-target="teacherPin">
+            <input aria-label="รหัสครูหลักที่ 1" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสครูหลักที่ 2" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสครูหลักที่ 3" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสครูหลักที่ 4" inputmode="numeric" maxlength="1">
+          </div>
+          <button id="teacherLogin" class="primary" type="button">เข้าสู่ระบบ</button>
+          <p id="loginGroupNotice" class="hint"></p>
+          <label id="teacherStationWrap">ฐานกิจกรรม
+            <select id="teacherStationSelect"></select>
+          </label>
+        </aside>
+
+        <section id="scoringPanel" class="panel scoring-panel">
+          <div class="score-head">
+            <div>
+              <p class="eyebrow">Scoring</p>
+              <h2 id="scoreGroupName">เลือกกลุ่มก่อน</h2>
+              <p id="scoreGroupStars">0 ดาว</p>
+            </div>
+            <strong id="scoreAccessText" class="big-stars">รอครู</strong>
+          </div>
+          <div id="teacherStationInfo" class="teacher-station-summary hint hidden"></div>
+          <label id="scoreContextWrap" class="score-context-wrap">บริบทคะแนน
+            <select id="scoreContextSelect"></select>
+          </label>
+          <p id="groupLockNotice" class="hint"></p>
+          <label id="groupSelectWrap">กลุ่ม
+            <select id="groupSelect"></select>
+          </label>
+          <div class="score-quick">
+            <button class="score-preset" type="button" data-score-delta="1">+1</button>
+            <button class="score-preset" type="button" data-score-delta="3">+3</button>
+            <button class="score-preset" type="button" data-score-delta="-1">-1</button>
+            <button class="score-preset" type="button" data-score-delta="-3">-3</button>
+          </div>
+          <div class="stepper">
+            <button id="minusStar" type="button" aria-label="ลดคะแนน">-</button>
+            <output id="starDelta">1</output>
+            <button id="plusStar" type="button" aria-label="เพิ่มคะแนน">+</button>
+          </div>
+          <div class="behavior-columns">
+            <section>
+              <h3>พฤติกรรมดี</h3>
+              <div id="goodBehaviorOptions" class="behavior-list" data-behavior-kind="good"></div>
+            </section>
+            <section>
+              <h3>ปรับคะแนน</h3>
+              <div id="badBehaviorOptions" class="behavior-list" data-behavior-kind="bad"></div>
+            </section>
+          </div>
+          <label>เหตุผล
+            <select id="reasonSelect">
+              <option value="ช่วยเหลือเพื่อน">ช่วยเหลือเพื่อน</option>
+              <option value="ตั้งใจทำกิจกรรม">ตั้งใจทำกิจกรรม</option>
+              <option value="ทำงานเป็นทีม">ทำงานเป็นทีม</option>
+              <option value="ไม่ทำตามกติกา">ไม่ทำตามกติกา</option>
+              <option value="custom">กำหนดเอง</option>
+            </select>
+          </label>
+          <button id="customReasonToggle" class="secondary" type="button">เหตุผลอื่น</button>
+          <label id="customReasonWrap" class="hidden">เหตุผลเพิ่มเติม
+            <textarea id="customReason" rows="3"></textarea>
+          </label>
+          <p id="scoreMessage" class="hint"></p>
+          <div class="score-actions">
+            <button id="submitScore" class="primary" type="button">บันทึกคะแนน</button>
+            <button id="cancelLastScore" class="danger ghost" type="button">ยกเลิกคะแนนล่าสุด</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="gallery" class="view">
+      <section class="panel gallery-upload">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Gallery</p>
+            <h2>ภาพกิจกรรม</h2>
+          </div>
+          <div class="gallery-controls">
+            <button id="openGalleryUpload" class="primary" type="button">อัปโหลดรูป</button>
+            <button id="galleryLoopButton" type="button">สไลด์โชว์</button>
+          </div>
+        </div>
+        <select id="galleryFilter"></select>
+        <div id="galleryFilterChips" class="chip-filter"></div>
+        <div id="galleryUploadStart" class="hidden"></div>
+        <div id="galleryUploadAuth" class="gallery-upload-auth hidden">
+          <label>รหัสครู
+            <input id="galleryTeacherPin" type="hidden" inputmode="numeric">
+          </label>
+          <div class="pin-input" data-pin-target="galleryTeacherPin">
+            <input aria-label="รหัสอัปโหลดหลักที่ 1" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสอัปโหลดหลักที่ 2" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสอัปโหลดหลักที่ 3" inputmode="numeric" maxlength="1">
+            <input aria-label="รหัสอัปโหลดหลักที่ 4" inputmode="numeric" maxlength="1">
+          </div>
+        </div>
+        <div id="galleryUploadForm" class="hidden">
+          <p id="galleryUploaderName" class="hint"></p>
+          <label>รูปภาพ
+            <input id="galleryPhotoInput" type="file" accept="image/*" multiple>
+          </label>
+          <label>หมวดภาพ
+            <select id="galleryPhotoGroup"></select>
+          </label>
+          <div id="galleryUploadChips" class="chip-filter"></div>
+          <label>คำบรรยาย
+            <input id="galleryCaption" type="text">
+          </label>
+          <button id="uploadGalleryPhoto" class="primary" type="button">บันทึกรูป</button>
+          <div id="uploadProgress" class="upload-progress hidden"><span>อัปโหลดแล้ว 0/0 รูป</span><div><i></i></div></div>
+        </div>
+      </section>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <section id="song" class="view">
+      <section class="song-page panel wide">
+        <div class="song-hero">
+          <div>
+            <p class="eyebrow">Camp Song</p>
+            <h2>เพลงค่าย</h2>
+          </div>
+          <span class="song-badge" aria-hidden="true">♪</span>
+        </div>
+        <div class="song-player-card">
+          <span class="song-player-icon" aria-hidden="true">♪</span>
+          <div class="song-player-copy">
+            <strong>เพลงประกอบค่าย</strong>
+            <p>พร้อมร้องไปด้วยกัน</p>
+          </div>
+          <button id="songMusicToggle" class="song-music-toggle music-toggle" type="button">เปิดเพลง</button>
+        </div>
+        <article class="lyrics-card">
+          <p class="lyrics-note">พื้นที่เนื้อเพลงสำหรับใช้ในกิจกรรมค่าย</p>
+          <div class="lyrics-sheet">
+            <section class="song-row">
+              <span class="song-no">๑.</span>
+              <p>คงต้องถึงเวลา<br>ป่าโดนทำร้ายทุกวัน</p>
+              <p>ที่เราต้องมาช่วยกัน<br>ตัดฟันจนป่าวอดวาย</p>
+            </section>
+            <section class="song-row">
+              <span class="song-no">๒.</span>
+              <p>เยาวชนอย่างเรา<br>เรียนรู้เรื่องราว<br>เพื่อนำไปใช้</p>
+              <p>ยังรวมพลังหัวใจ<br>ความเป็นไป<br>ปกป้องป่า</p>
+            </section>
+            <section class="song-row">
+              <span class="song-no">๓.</span>
+              <p>เรียนรู้พรรณไม้<br>เรียนรู้สัตว์ป่า<br>โลกสวยสดใส<br>สัตว์ป่า ควรอยู่คู่ป่าเขา</p>
+              <p>จะได้ช่วยกันรักษา<br>ควบคุมสมดุลโลกเรา<br>ด้วยความใส่ใจของเรา<br>ไม่ควรเอามาขัง ในกรง</p>
+            </section>
+            <div class="song-solo">Solo</div>
+            <section class="song-row">
+              <span class="song-no">๔.</span>
+              <p>คงไม่สายเกินไป<br>จับมือก้าวไปด้วยใจ</p>
+              <p>หากเรามีใจให้กัน<br>ฝ่าฟันปัญหาที่มี</p>
+            </section>
+            <section class="song-row song-row-wide">
+              <span class="song-no">๕.</span>
+              <p>พลังเหล่าเยาวชน<br>นำมาสรรค์สร้าง สิ่งดี ดี</p>
+              <p>ท่วมท้นมากมาย มากมี<br>มีเรา มีเขา มีป่า</p>
+            </section>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section id="admin" class="view">
+      <section id="adminGate" class="login-card admin-gate">
+        <p class="eyebrow">Admin</p>
+        <h2>เข้าสู่ระบบแอดมิน</h2>
+        <label>รหัสแอดมิน
+          <input id="adminPin" type="hidden" inputmode="numeric">
+        </label>
+        <div class="pin-input" data-pin-target="adminPin">
+          <input aria-label="รหัสแอดมินหลักที่ 1" inputmode="numeric" maxlength="1">
+          <input aria-label="รหัสแอดมินหลักที่ 2" inputmode="numeric" maxlength="1">
+          <input aria-label="รหัสแอดมินหลักที่ 3" inputmode="numeric" maxlength="1">
+          <input aria-label="รหัสแอดมินหลักที่ 4" inputmode="numeric" maxlength="1">
+        </div>
+        <button id="adminLogin" class="primary" type="button">เข้าสู่ระบบ</button>
+      </section>
+
+      <section id="adminPanel" class="admin-panel hidden">
+        <div class="admin-tabs">
+          <button class="admin-tab active" type="button" data-admin-tab="settings">ตั้งค่า</button>
+          <button class="admin-tab" type="button" data-admin-tab="groups">กลุ่ม</button>
+          <button class="admin-tab" type="button" data-admin-tab="teachers">ครูและฐาน</button>
+          <button class="admin-tab" type="button" data-admin-tab="behaviors">พฤติกรรม</button>
+          <button class="admin-tab" type="button" data-admin-tab="qr">QR</button>
+        </div>
+        <div class="admin-tab-panel active" data-admin-panel="settings">
+          <section class="panel">
+            <h2>ตั้งค่าค่าย</h2>
+            <div class="form-grid">
+              <label>ชื่อค่าย <input id="campNameInput" type="text"></label>
+              <label>Google Drive Folder ID <input id="driveFolderInput" type="text"></label>
+              <label>ลิงก์เพลง <input id="musicUrlInput" type="url"></label>
+            </div>
+            <button id="saveSettings" class="primary" type="button">บันทึกตั้งค่า</button>
+          </section>
+        </div>
+        <div class="admin-tab-panel" data-admin-panel="groups">
+          <section class="panel">
+            <h2>จัดการกลุ่ม</h2>
+            <div class="form-grid">
+              <label>ชื่อกลุ่มใหม่ <input id="newGroupName" type="text"></label>
+              <label>สีกลุ่ม <input id="newGroupColor" type="color" value="#16865f"></label>
+            </div>
+            <button id="addGroup" class="primary" type="button">เพิ่มกลุ่ม</button>
+            <div id="groupManager" class="manager-list"></div>
+          </section>
+        </div>
+        <div class="admin-tab-panel" data-admin-panel="teachers">
+          <div class="admin-grid">
+            <section class="panel">
+              <h2>ครู</h2>
+              <div class="form-grid">
+                <label>ชื่อครู <input id="newTeacherName" type="text"></label>
+                <label>รหัส 4 หลัก <input id="newTeacherPin" type="hidden" inputmode="numeric"></label>
+              </div>
+              <div class="pin-input" data-pin-target="newTeacherPin">
+                <input aria-label="รหัสครูใหม่หลักที่ 1" inputmode="numeric" maxlength="1">
+                <input aria-label="รหัสครูใหม่หลักที่ 2" inputmode="numeric" maxlength="1">
+                <input aria-label="รหัสครูใหม่หลักที่ 3" inputmode="numeric" maxlength="1">
+                <input aria-label="รหัสครูใหม่หลักที่ 4" inputmode="numeric" maxlength="1">
+              </div>
+              <button id="addTeacher" class="primary" type="button">เพิ่มครู</button>
+              <div id="teacherBank" class="teacher-bank"></div>
+            </section>
+            <section class="panel">
+              <h2>ฐานกิจกรรม</h2>
+              <label>ชื่อฐานใหม่ <input id="newStationName" type="text"></label>
+              <button id="addStation" class="primary" type="button">เพิ่มฐาน</button>
+              <div id="stationManager" class="manager-list"></div>
+            </section>
+          </div>
+        </div>
+        <div class="admin-tab-panel" data-admin-panel="behaviors">
+          <div class="admin-grid behavior-admin-grid">
+            <section class="panel">
+              <h2>พฤติกรรมดี</h2>
+              <div class="form-grid">
+                <label>ข้อความใหม่ <input id="newGoodBehaviorText" type="text" placeholder="เช่น ช่วยเหลือเพื่อน"></label>
+                <label>คะแนน <input id="newGoodBehaviorDelta" type="number" min="1" max="10" value="1"></label>
+              </div>
+              <button id="addGoodBehavior" class="primary" type="button">เพิ่มพฤติกรรมดี</button>
+              <div id="goodBehaviorManager" class="behavior-manager manager-list"></div>
+            </section>
+            <section class="panel">
+              <h2>ปรับคะแนน</h2>
+              <div class="form-grid">
+                <label>ข้อความใหม่ <input id="newBadBehaviorText" type="text" placeholder="เช่น ไม่ทำตามกติกา"></label>
+                <label>คะแนน <input id="newBadBehaviorDelta" type="number" min="-10" max="-1" value="-1"></label>
+              </div>
+              <button id="addBadBehavior" class="primary" type="button">เพิ่มรายการปรับคะแนน</button>
+              <div id="badBehaviorManager" class="behavior-manager manager-list"></div>
+            </section>
+            <section class="panel">
+              <h2>บริบทคะแนน</h2>
+              <div class="form-grid">
+                <label>ชื่อบริบทใหม่ <input id="newScoreContextText" type="text" placeholder="เช่น นอกฐาน / เวลาอาหาร"></label>
+              </div>
+              <button id="addScoreContext" class="primary" type="button">เพิ่มบริบทคะแนน</button>
+              <div id="scoreContextManager" class="context-manager manager-list"></div>
+            </section>
+          </div>
+        </div>
+        <div class="admin-tab-panel" data-admin-panel="qr">
+          <section class="panel wide">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Group QR</p>
+                <h2>QR สำหรับแต่ละกลุ่ม</h2>
+              </div>
+              <button id="printQr" type="button">พิมพ์ QR</button>
+            </div>
+            <div id="qrGrid" class="qr-grid"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="galleryLightbox" class="gallery-lightbox hidden">
+    <div class="gallery-lightbox-stage">
+      <button id="galleryClose" class="lightbox-btn gallery-close" type="button" aria-label="ปิด">×</button>
+      <button id="galleryPrev" class="lightbox-btn gallery-prev" type="button" aria-label="ก่อนหน้า">‹</button>
+      <img id="galleryLightboxImage" alt="ภาพกิจกรรม">
+      <button id="galleryNext" class="lightbox-btn gallery-next" type="button" aria-label="ถัดไป">›</button>
+      <div class="gallery-lightbox-tools">
+        <span id="galleryCounter">0/0</span>
+        <button id="galleryLoopToggle" type="button">เล่นวนลูป</button>
+        <button id="galleryFullscreenToggle" type="button">เต็มจอ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <h3 id="loadingText">กำลังทำงาน...</h3>
+      <p id="loadingSubText" class="hint">กรุณารอสักครู่</p>
+      <div id="loadingProgress" class="loading-progress hidden"><span></span></div>
+    </div>
+  </div>
+
+  <div id="musicControl" class="music-control hidden">
+    <button id="musicToggle" class="music-toggle" type="button">เปิดเพลง</button>
+    <input id="musicVolume" type="range" min="0" max="100" value="55" aria-label="ระดับเสียง">
+    <div id="musicYoutubeWrap" class="music-youtube hidden">
+      <iframe id="musicYoutube" title="เพลงค่าย" allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <audio id="campMusic" loop></audio>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
